@@ -1,0 +1,76 @@
+---
+title: "Notes"
+output: html_notebook
+---
+
+**260824**
+
+### Paper outline
+
+**Introduction** (800w):
+
+- What are regime shifts?
+- Calls for evidence, forth and against: it’s not only if the theory is or not true, it is also how do we adapt, manage them, or how do we support global assessments.
+- Purpose of the database and intended users
+- Some of its current limitations:
+  - Bias in cases and data
+  - Lack of version control
+  - In-build features that no-one is using
+- Purpose of the paper: present an extended dataset and a website that enables continuous development.
+
+**Method** (800w):
+
+- The structure of the database: generic RS, detailed CS, simple CS; key variables gathered, optional variables.
+- How is data stored and modified: Rmarkdown
+  - Fig 1. Data collection and processing diagram
+- How we enable continuous development (Wiki style)
+- How the core team keeps gathering data
+- RSDB explorers for countries, municipalities and businesses
+
+**Results** (1000w)
+
+- Summary of the current status of the data, aim for:
+  - 40 Regime shift types + updates on the old ones
+  - 4000 case studies (currently 3015, Rodrigo is adding \~400 cases on bush encroachment already identified).
+  - Fig 2. Map with all cases
+- Main drivers, impacts on ES and HWB
+  - Repeat all figs from Biggs 2018 paper but based on case studies
+- Evidence type and confidence
+- Countries most affected: although there is still bias
+- Bibliometric analysis of the papers reviewed (key authors, institutions, funding agencies)?
+
+**Discussion** (800w)
+
+- A social-ecological perspective on regime shifts: We do not care too much if the regime shifts is a “truly RS” or not, we care if it has impacts on people and larger social-ecological configurations. For example, summer Arctic Sea Ice is not considered anymore a tipping element by climate scientist, that is because their state variable of interest is the ice alone, and it has been shown that the feedbacks that could accelerate sea ice loss are not strong enough to create hysteresis. So in models it is a reversible shift. However, if one adds ecology and people on the landscape and the reversibility is on the time scale of centuries to millennia, it has enough irreversible impacts on today’s society.
+- We do not limit our classification of regime shifts to fold bifurcations. A shift can be continuous, yet devastating for societies (e.g. disease outbreaks, fire regimes).
+- Building on the shoulder of giants (key papers that have enabled RSDB), but also enabling new insights (e.g. Caroline’s SDGs paper, other papers that have used it).
+  - Data can be downloaded as CSV, Parquet, JSON
+  - Major updates are planned twice a year (summer and winter breaks).
+- How to contribute & why: reduce bias, correct mistakes, enhance the evidence (or lack of it).
+
+**Conclusions** 400w
+
+- We have update the RSDB with new features: use it & contribute
+- Understanding where and when regime shifts happen is key to enable adaptations, opportune management, or buffering their impacts.
+
+**Appendix:**
+
+- Instructions on how to contribute and the different types of contributions:
+  - Add a reference
+  - Edit, correct, update text
+  - Suggest new cases
+  - Add new cases
+  - Add new regime shift reviews
+- Features lost from the previous website:
+  - Search with buttons replace by search with tables with text matching
+  - Contributors page replaced by list, no track of number of contributions
+  - Newsletter: replace for blog?
+  - User registration in the website: now interactions with user handled through google forms (case additions), Disqus (commenting), and GitHub (editing).
+
+# co-authors: how to help
+
+1.  Add case studies: if so check with Juan / Sean how to do it to avoid duplicating efforts
+2.  Improve / udpate one of the existing literature reviews
+3.  Add a new generic regime shift
+4.  Add / improve the data explorer: if so, check with Fairul
+5.  Add the country summaries: Juan / Sean will take on this

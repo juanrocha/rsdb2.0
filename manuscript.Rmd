@@ -1,0 +1,626 @@
+---
+title: "The Regime Shifts Database 2.0"
+subtitle: ""
+author: |
+    | \small Juan C. Rocha^1,2^, et al
+    | \footnotesize ^1^Stockholm Resilience Centre, Stockholm University
+    | \footnotesize ^2^Bolin Centre of Climate Research, Stockholm University
+    | \small \texttt{\href{mailto:juan.rocha@su.se}{\nolinkurl{juan.rocha@su.se}}}
+output:
+  pdf_document:
+    dev: pdf
+    keep_tex: yes
+    toc: no
+    latex_engine: pdflatex
+
+csl: /Users/juanrocha/Documents/styles/nature.csl
+bibliography: refs.bib
+citecolor: blue
+documentclass: article
+fontsize: 10pt
+linkcolor: blue
+urlcolor: blue
+header-includes:
+- \usepackage{dcolumn, rotating, longtable, float, array, tabularx, inputenc}
+- \renewcommand{\abstractname}{}
+- \graphicspath{{figures/}}
+- \usepackage[margin=2.5cm]{geometry}
+#- \captionsetup[figure]{name=Fig}
+#- \setmainfont{Arial}
+editor_options: 
+  chunk_output_type: console
+---
+
+\begin{abstract}
+
+Placeholder for abstract.
+
+\end{abstract}
+
+# Introduction
+
+Regime shifts are large, abrupt and persistent changes in the function and structure of social-ecological systems [@biggs2018; @folke2004; @holling1973]. Well studied examples include the eutrophication of lakes [@smith2009; @scheffer1993], costal hypoxia [@diaz2008; @breitburg2018], coral transitions [@hughes2017; @knowlton2004], or the shift from forest to savannas [@hirota2011; @staver2011]. Regime shifts are an important area of research because they often impact the benefits people get from nature [@biggs2018; @carpenter2009]. They result from nonlinear dynamics that make them hard to predict, often difficult to reverse, and sometimes irreversible in the time scale of human managers [@scheffer2001; @scheffer1993a; @biggs2018]. The study of regime shifts started with the applications of bifurcation theory [@poincaré1885; @rene1972stabilite] to ecological problems such as spruce and budworm outbreaks [@holling1973; @ludwig1978], disease spreading [@may1977], grazing systems [@noy-meir1975; @walker1981], multi-stable communities [@sutherland1974multiple; @may1977], and the collapse of fisheries [@jones1976]. These works were meet with skepticism due to the strong focus on theoretical methods and lack of empirical evidence, but by the early 2000s major synthesis showed that regime shifts occur in a variety of ecosystems [@scheffer2001; @scheffer2003; @andersen2009; @beisner2003].
+
+If regime shifts are the norm and not the exception, it ought to change the way we manage and govern ecosystems. Adjacent fields to regime shifts research emerged to explore effective ways of managing resources that can exhibit nonlinear dynamics under irreducible uncertainty, for example adaptive management [@holling1978adaptive] and co-management [@armitage2008]. Regime shifts features like tipping points or hysteresis fundamentally challenge linear based approaches to management or modelling these problems [@crépin2012; @crépin2006]. More recent work has shown that regime shifts can be interconnected [@rocha2018], making the problems of prediction and management much more challenging [@rocha2025].
+
+Because of their potential impacts on society, there has been several calls to strengthen the evidence, both forth and against the theory [@beisner2003; @scheffer2003; @hillebrand2020]. Efforts such as the Millenium Ecosystem Assessment, the Intergovernmental Science-Policy Platform on Biodiversity and Ecosystem Services (IPBES), or the Intergovernmental Panel on Climate Change (IPCC) are raising concerns about tipping points in ecosystems and their potential consequences in society [@millennium2005ecosystems; @ipbes2019; @calvin2023]. Several efforts have raised to the challenge [@walker2004thresholds; @li2023; @breitburg2018; @diaz2008; @hammond2022; @ding2024; @biggs2018]. The thresholds database [@walker2004thresholds] aimed to identify and classify thresholds in social, ecological and social-ecological systems (N=103). The Chinese thresholds database futher expand its coverage with 110 cases in China [@li2023]. The global oxygen network keeps track of about 400 places showing symptoms of chronic hypoxia [@diaz2008; @breitburg2018], the global field observation of forest die-offs has reported 1303 plots of die-off events keeping track of species impacted [@hammond2022], while the woody encroachment database documents 499 places [@ding2024].
+
+To the best of our knowledge, the regime shifts database (<https://regimeshifts.org>) is the largest public online repository of regime shift cases in the world. To date, it documents syntheses reviews of over 35+ different types of regime shifts and over 4000 case studies (Fig 1). The main purpose of the database was to develop an analytical framework that enable comparison, offering an up-to-date overview of the scientific evidence of regime shifts [@biggs2018]. Thanks to the comparative features of the database, we have been able to synthesize what are the main drivers of regime shifts globally [@rocha2015], their impacts on ecosystem services and human well-being [@rocha2015a], or potential interconnections [@rocha2010domino; @rocha2018]. The target audience are ecosystem managers, policy makers, as well as scientists and educators. In fact, the database has been instrumental in major scientific assessments including the Convention for Biological Diversity [@outlook2010global], the Arctic Resilience Assessment [@council2016arctic], IPBES biodiversity assessments [@ipbes2019], and the Global Tipping Point reports [@lenton2025global].
+
+Despite its size and impact, the database currently have some major limitations. It is based on human annotated literature reviews, thus it inherits the same biases as the scientific literature [@biggs2018]. The database documents much more cases in places of the world that have so far enjoyed better research infrastructure (Europe, Australia, North America) with fewer cases in the lower and middle income countries. The database has also bias towards more aquatic and coastal systems, perhaps reflecting early hypotheses that lakes and semi-enclosed systems were more likely to exhibit these nonlinear dynamics [@holling1973]. Another limitation of the original database was the lack of version control, and the difficulty of easily update information as new scientific evidence becomes available, e.g. adding a reference or updating levels of certainty when a new study confirms or refutes a proposed mechanism.
+
+In this paper we introduce the second version of the regime shift database. We first present the original design and how it has been modified to enable version control, continuous development, and facilitate contributions. The previous version of the database focused on the what types of regime shifts exist and how they work [@biggs2018]. This update changes focus to the where and when, that is, we are making an effort to better characterize the empirical evidence of regime shifts in the world. Next, we introduce the regime shift explorer: an online tool to enable countries, cities or businesses better understand their exposure to regime shifts and their potential impacts in their local contexts. Last, we discuss a scientific research agenda and how the regime shift database can be instrumental in future developments.
+
+# Methods
+
+**Database structure:** The comparative framework was designed in 2009 [@rocha2010domino], iterated, tested, and released with our first publication in 2018 [@biggs2018]. The database has three levels: generic descriptions of regime shifts, detailed case studies, and simple case studies. The generic descriptions are literature reviews intended for the general public that summarizes the main regimes, the causes of the shift, the main impacts on ecosystem services and human well-being, and potential management options. Each generic description is accompanied by a regime shift analysis. We use causal graphs to trace all drivers and feedback mechanisms proposed in the literature, and assess qualitatively for each driver and mechanism their scale and uncertainty. In the causal graphs two variables are connected if there is a scientific paper suggesting a causal relationship. The regime shift analysis also attempts to capture information, when available, on potential tipping points, who gets impacts or benefits from the shifts, leverage points for management, or key uncertainties. In addition to the review text and the causal diagram, the database offers 107 categorical variables to enable search and comparison. The complete list of variables is available on the data collection templates in the supplementary material <!--# add templates to SM -->.
+
+Detailed case studies follow the same structure, but focus on particular places in time that have undergone regime shifts. The main motivation is to capture the local context that make certain cases unique, features that are not well represented on a generic description. For example, a particular policy or management option, or a particular mechanism that do not necessarily apply to all cases. However, for most case studies, the information available on scientific publications is not enough to fill up the template. Our most simple case studies capture a short summary of what happened and attempt to capture as many categorical variables as possible from the scientific source. Each case study has an approximated location when the precise coordinates are not reported, and the year of the event or its duration.
+
+**Data collection:** Since 2009 we have set up automatic searches in Google Scholar, Web of Science, and Scopus. On average, we get over 100 hits per week, the titles and relevant abstracts are assessed. Candidate cases are then assessed by reading full papers and when possible filling the case study templates. Over the years, this has been done by the authors, research assistants, student internships, and through educational activities (a master's level course) run at the Stockholm Resilience Centre. With the advent of OpenAlex, we are currently moving the searches towards this platform because it is open access and offers the ability of interacting through an application programming interface (API). Currently we are also annotating papers that are not suitable for case studies, as well as papers that can be used to update the generic regime shifts descriptions. This is with the intention of training language models in accurately identifying potential case studies and semi-automatize data collection in the future.
+
+**Enabling continuous development:** The original database was a dynamic website. It means users were able to create accounts and modify content themselves. The editorial process was centralized. One of the challenges we faced was that making small modifications such as adding a new reference or a clarifying sentence in light of new evidence required to completely delete and upload a new entry every time. Despite being inspired by community led efforts like Wikipedia, it was not possible to make quick updates. The database also suffered of security issues and was hacked in August 2026. The newer version of the website falls back to a static design, most of it works like a blog. Literature reviews are written in Rmarkdown [@rmarkdown; @xie2018]. Markdown is a widely adopted a markup language, easy to read for humans, but that can be compiled to a series of different outputs including html (hyper text markup language). The R flavor of markdown enable us to programmatically integrate code to create interactive maps, searchable tables, or other online visualizations [@rmarkdown; @xie2018]. Each file is now tracked under version control. The minimum unit of input is a line or a sentence, meaning we can now modify a sentence at the time, add a reference, know who and when something changed, and be able to go back in history if needed. We leverage Git and version control by hosting the development version at: <https://github.com/juanrocha/rsdb>.
+
+**Enabling community engagement:** While at its core the database is a scientific effort, it was designed as a resource for the broader community including managers and educators. To encourage users participation, we have enable Disqus forums in all literature reviews and case studies <!--# TODO: Juan -->. Scientists and the general public can suggest new case studies by filling up online forms that mimic the structure of the data gathering templates. We also invite experts to contribute new literature reviews we are missing, or improve our current content as reviewers. Most of our content has been peer-reviewed by experts, and they are recognized as contributing authors.
+
+To amplify community engagement we have implemented two new features. First, the website now presents country level summaries of the regime shifts and their impacts most commonly reported. We have added summary statistics, and based on our recent publications [@wallington2025; @rocha2022], we also provide a spatially explicit approximation of risk of regime shifts as well as the potential share of the population exposed. The country level summaries are also static documents but enable users to zoom in to regions of interest such as states, municipalities, or cities. Second, we developed an online explorer intended to an audience that needs a much finer scale and close to real time estimates of exposure. Businesses or financial investors, for example, can upload the geographical coordinates of their assets of interest, decide on a relevant distance buffer, and have an overview of past regime shifts in nearby areas, exposure of potential regime shifts, and a estimate of the ecosystem services that would have been gained or lost if regime shifts were about to occur. Both of these new features enable users to download custom reports that can be shared with managers or decision makers. <!--# Fairul: please add if needed -->
+
+# Results
+
+```{r warning=FALSE, message=FALSE, echo=FALSE}
+library(tidyverse)
+load("~/Documents/Projects/RSDB/assets/cases_db.Rda")
+rs <- read_csv("~/Documents/Projects/RSDB/assets/generic_types_RSDB_new.csv")
+```
+
+The first version of the database reported 28 generic types of regime shifts and 329 case studies [@biggs2018]. We have upgraded the empirical evidence to `r nrow(dat)` case studies of `r length(unique(dat$type)) - 1` different types of regime shifts (Fig \ref{fig:fig1}). New generic regime shifts added to the database include carbon sink to source, dry land degradation, forest die-offs, ice-dams transitions, primary production in the Arctic ocean, river deltas, river drying, and steppe to tundra. The regime shifts with largest amount of case studies are forest die-offs, coastal hypoxia, marine eutrophication, coral transitions, and bush encroachment; with 1303, 826, 264, 220, and 218 cases respectively. Generic regime shifts are most commonly documented on marine and coastal ecosystems (17), followed by freshwater lakes and rivers (9), polar (7), and terrestrial ecosystems (tundra, tropical forests, moist savannas and woodlands, grasslands, drylands and deserts, with 5 regime shifts each).
+
+```{r fig1, fig.width=6.5, fig.height=3, fig.cap="\\textbf{Regime shifts around the world.} A new release of the database include new generic regime shifts and over 4000 case studies. The database inherits the same geographic biases as the scientific literature (a). The most common case studies are documented in aquatic systems (b). Source: www.regimeshifts.org ", warning=FALSE, message=FALSE, echo=FALSE, fig.align = "center"}
+
+# for writing:
+# rs |> filter(id>28) |> pull(regime_shift_name) |> str_to_lower() |> str_flatten(collapse = ", ", last = " and ")
+# dat |> 
+#     group_by(type) |> 
+#     summarize(n=n()) |> arrange(desc(n)) |> top_n(5) 
+
+library(patchwork)
+world <- ggplot(map_data("world"), aes(x = long, y = lat)) +
+    geom_polygon(aes(group = group), color = "grey65",
+                 fill = "#f9f9f9", linewidth = 0.1) +
+    coord_quickmap() 
+
+a <- world + 
+    # geom_point(data = rs, aes(x = long, y = lat, color = type),
+    #            size = 4, alpha = 0.5, show.legend = TRUE) +
+    geom_point(
+        data = dat |> 
+            select(type , long, lat ) |> 
+            mutate(type = case_when(type == "Unclassified" ~ NA, TRUE ~ type)) |> 
+            mutate(type = fct_rev(type)), 
+        aes(x = long, y = lat, color = type), 
+        alpha = 0.4, size = 0.5, show.legend = FALSE) + 
+    labs(tag = "A") + 
+    theme_void(base_size = 8) 
+
+b <- dat |> 
+    mutate(type = case_when(type == "Unclassified" ~ NA, TRUE ~ type)) |> 
+    mutate(type = fct_rev(type)) |> 
+    ggplot(aes(type)) +
+    geom_bar(aes(fill = type), show.legend = FALSE) +
+    coord_flip() + 
+    scale_y_log10() + 
+    labs(tag = "B", x = "Regime shift type", y = "Number of cases") +
+    theme_light(base_size = 6)
+
+a+b + plot_layout(ncol = 2, widths = c(3,1))
+```
+
+```{r fig2, fig.width=6.5, fig.height=4, fig.cap="\\textbf{Drivers and impacts.} The main drivers of regime shifts and their impacts on ecosystem services and human well being. For comparative purposes both are calculated as proportions with respect to 36 generic regime shifts and 4023 case studies documented.", warning=FALSE, message=FALSE, echo=FALSE, fig.align = "center"}
+
+## Create small dfs with bars computed and ordered
+drv <- rs |> 
+    select(regime_shift_name, opts = drivers_key_direct_drivers) |> 
+    mutate(opts = str_remove_all(opts, pattern = "\\(e\\.g\\. fertilizers or pest control and irrigation\\)|\\(e\\.g\\. new fishing nets\\)|\\(e\\.g\\. fire or floods and droughts\\)|\\(e\\.g\\. roads, pipelines\\)|\\(e\\.g\\. fire, floods, droughts\\)|\\(e\\.g\\. fertilizers, pest control, irrigation\\)|\\(e\\.g\\. roads or pipelines\\)")) |> #pull(drivers)
+    mutate(opts = str_split(opts, pattern = ", ")) |> 
+    unnest(opts) |>
+    mutate(end = str_locate(opts, "\\(")[,1]) |> 
+    mutate(end = case_when(is.na(end) ~ length(opts), TRUE ~ end -1)) |> 
+    mutate(opts = str_sub(opts, start = 1L, end = end)) |> select(-end) |> 
+    mutate(var = "Drivers", opts = str_trim(opts, side = "both")) |> 
+    mutate(opts = case_when(
+        opts == "Vegetation conversion and habitat fragmentation" ~ "Habitat fragmentation",
+        .default = opts
+    )) |> 
+    group_by(opts) |> summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Key drivers")
+
+eco <- rs |> 
+    select(regime_shift_name, opts = impacts_ecosystem_type) |> 
+    mutate(opts = str_split(opts, ", ")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both")) |> 
+    mutate(opts = case_when(
+        opts == "Temperate & boreal forests"~ "Temperate & boreal forest",
+        .default = opts
+        ))  |> group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Ecosystem type")
+
+eco_pro <- rs |> 
+    select(regime_shift_name, opts = impacts_key_ecosystem_processes) |> 
+    mutate(opts = str_split(opts, ", ")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both"))  |> group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Ecosystem processes")
+
+prov <- rs |> 
+    select(regime_shift_name, opts = impacts_provisioning_services) |> 
+    mutate(opts = str_split(opts, ", ")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both")) |> group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Provisioning services") 
+
+reg <- rs |> 
+    select(regime_shift_name, opts = impacts_regulating_services) |> 
+    mutate(opts = str_split(opts, ", ")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both"))  |> group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Regulating services")
+
+cult <- rs |> 
+    select(regime_shift_name, opts = impacts_cultural_services) |> 
+    mutate(opts = str_split(opts, ", ")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both"))  |> group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Cultural services")
+
+hwb <- rs |> 
+    select(regime_shift_name, opts = impacts_human_well_being) |> 
+    mutate(opts = str_remove_all(opts, pattern = "\\(e\\.g\\. toxins or disease\\)|\\(e\\.g\\. toxins, disease\\)")) |> 
+    mutate(opts = str_split(opts, ", ")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both")) |> 
+    mutate(opts = case_when(
+        opts == "Cultural" ~ "Cultural identity",
+        .default = opts
+    )) |>
+    group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Human well being")
+
+grs <- bind_rows(drv,  eco_pro, prov, reg, cult, hwb) |> 
+    # shorter labels
+    mutate(opts = case_when(
+        opts == "Harvest and resource consumption" ~ "Harvest and resource\n consumption",
+        opts == "Security of housing & infrastructure" ~ "Security of housing\n & infrastructure",
+        #opts == "Mediterranean shrub (Fynbos)" ~ "Mediterranean shrub",
+        opts == "Livelihoods and economic activity" ~ "Livelihoods and\n economic activity",
+        opts == "Knowledge and educational values" ~ "Knowledge and\n educational values",
+        opts == "Aesthetic and recreational values"~"Aesthetic and\n recreational values",
+        .default = opts
+    )) |>
+    mutate(opts = as_factor(opts), var = as_factor(var))
+
+# grs |> 
+#     filter(!is.na(opts)) |> 
+#     ggplot(aes(n, opts)) +
+#     geom_col() + 
+#     facet_wrap(~var, scales = "free_y", nrow =2)
+
+#### case studies
+drv <- dat |> 
+    select(type, opts = key_direct_drivers) |> 
+    mutate(opts = str_remove_all(opts, pattern = "\\(e\\.g\\. fertilizers or pest control and irrigation\\)|\\(e\\.g\\. new fishing nets\\)|\\(e\\.g\\. fire or floods and droughts\\)|\\(e\\.g\\. roads, pipelines\\)|\\(e\\.g\\. fire, floods, droughts\\)|\\(e\\.g\\. fertilizers, pest control, irrigation\\)|\\(e\\.g\\. roads or pipelines\\)")) |> #pull(drivers)
+    mutate(opts = str_split(opts, pattern = ", ")) |> 
+    unnest(opts) |>
+    mutate(end = str_locate(opts, "\\(")[,1]) |> 
+    mutate(end = case_when(is.na(end) ~ length(opts), TRUE ~ end -1)) |> 
+    mutate(opts = str_sub(opts, start = 1L, end = end)) |> select(-end) |> 
+    mutate(opts = str_trim(opts, side = "both")) |> 
+    mutate(opts = case_when(
+        opts == "Urban development" ~ "Infrastructure development",
+        opts == "Vegetation conversion and habitat fragmentation" ~ "Habitat fragmentation",
+        .default = opts
+    )) |> 
+    group_by(opts) |> summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Key drivers")
+
+eco <- dat |> 
+    select(type, opts = ecosystem_type) |> 
+    mutate(opts = str_split(opts, ", ")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both")) |> 
+    mutate(opts = case_when(
+        opts == "Temperate & boreal forests"~ "Temperate & boreal forest",
+        opts == "Drylands & deserts (below ~500mm rainfall/year)" ~ "Drylands & deserts",
+        opts == "Wetlands" ~ "Freshwater lakes & rivers",
+        opts == "Shrubland" ~ "Drylands & deserts",
+        opts == "Woodlands" ~ "Moist savannas & woodlands",
+        opts == "Savannas" ~ "Moist savannas & woodlands",
+        .default = opts
+        ))  |> group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Ecosystem type")
+
+eco_pro <- dat |> 
+    select(type, opts = impacts_ecosystem_processes) |> 
+    mutate(opts = str_split(opts, ",")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both") |> str_to_sentence()) |> 
+    mutate(opts = case_when(
+        opts == "Soil production" ~ "Soil formation",
+        .default = opts
+    )) |> 
+    group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Ecosystem processes")
+
+prov <- dat |> 
+    select(type, opts = impacts_provisioning_services) |> 
+    mutate(opts = str_split(opts, ",")) |> unnest(opts) |>
+    mutate(opts = str_trim(opts, "both") |> str_to_sentence()) |> 
+    mutate(opts = case_when(
+        opts == "Feed" ~ "Wild animal and plant products",
+        .default = opts
+    )) |> group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Provisioning services") 
+
+reg <- dat |> 
+    select(type, opts = impacts_regulating_services) |> 
+    mutate(opts = str_split(opts, ",")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both") |> str_to_sentence())  |> group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Regulating services")
+
+cult <- dat |> 
+    select(type, opts = impacts_cultural_services) |> 
+    mutate(opts = str_split(opts, ",")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both") |> str_to_sentence()) |> 
+     group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Cultural services")
+
+hwb <- dat |> 
+    select(type, opts = impacts_human_well_being) |> 
+    mutate(opts = str_remove_all(opts, pattern = "\\(e\\.g\\. toxins or disease\\)|\\(e\\.g\\. toxins, disease\\)")) |> 
+    mutate(opts = str_split(opts, ",")) |> unnest(opts) |> 
+    mutate(opts = str_trim(opts, "both") |> str_to_sentence())  |> group_by(opts) |> 
+    summarize(n = n()) |> arrange(n) |> 
+    mutate(var = "Human well being")
+
+cst <- bind_rows(drv, eco_pro, prov, reg, cult, hwb) |> 
+    #shorter labels
+    mutate(opts = case_when(
+        opts == "Harvest and resource consumption" ~ "Harvest and resource\n consumption",
+        opts == "Security of housing & infrastructure" ~ "Security of housing\n & infrastructure",
+        #opts == "Mediterranean shrub (Fynbos)" ~ "Mediterranean shrub",
+        opts == "Livelihoods and economic activity" ~ "Livelihoods and\n economic activity",
+        opts == "Knowledge and educational values" ~ "Knowledge and\n educational values",
+        opts == "Aesthetic and recreational values"~"Aesthetic and\n recreational values",
+        .default = opts
+    )) |>
+    mutate(opts = as_factor(opts), var = as_factor(var))
+
+# clean up
+rm(drv, eco, eco_pro, prov, reg, cult, hwb)
+
+df <- grs |> 
+    mutate(prop = n / nrow(rs), class = "Generic regime shifts") |> 
+    bind_rows(
+        cst |> 
+    mutate(prop = n / nrow(dat), class = "Case studies")
+    )
+
+df |>
+    ggplot(aes(x = prop, y = opts)) +
+    geom_col(aes(fill = class), position = "dodge") +
+    facet_wrap(~var, scales = "free_y", nrow = 2) +
+    scale_fill_brewer(name = "Data type", palette = "Set1") +
+    scale_x_continuous(labels = scales::label_percent(), breaks = c(0, 0.5, 1)) +
+    labs(x = "Proportion", y = "Categorical variables") +
+    theme_light(base_size = 7) +
+    theme(#legend.position.inside = c(0.9, 0.2),
+          legend.position = "top",
+          legend.key.size = unit(4, "mm"))
+
+```
+
+Global climate change is the most common driver of regime shifts (70%), but is not the only one (Fig \ref{fig:fig2}). Over 50% of the regime shifts documented are impacted by environmental shocks such as fires, droughts and floods; and by harvest and resource consumption. About 40% of the regime shifts are also driven by soil erosion, land degradation, and the use of external inputs like fertilizers. Over half of the regime shifts documented impact key ecosystem process such as primary productivity, nutrient and water cycling. Fisheries, freshwater and livestock productivity are among the provisioning ecosystem services most impacted. The top three regulated services impacted are climate regulation, water purification and regulation. Aesthetic values and recreation are the most commonly impacted cultural services, while the most common impacts on human well being affect livelihoods and food security (Fig \ref{fig:fig2}).
+
+The evidence is heterogeneous between the two levels of data entry (Fig \ref{fig:fig2}). While the ranking of drivers and impacts follows a similar pattern in the case studies, the proportion of cases that reported such impacts is much lower. Case studies are typically based on one scientific article that documents a place where a regime shift has occurred. But not all papers offer enough information to capture all categorical variables of the template. Cultural services and human well being are the features with more than 90% missing values. This means that most papers reporting regime shifts do not document their impacts on society.
+
+```{r fig3, echo=FALSE, fig.align='center', fig.width=6.5, fig.height=3, warning=FALSE, message=FALSE, , fig.cap="\\textbf{Example categorical variables}. The database uses 107 categorical variables to enable comparison across cases. Here we compare categorical variables of generic regime shifts (N=36) for spatial and temporal scales (A), confidence of existence and mechanisms (B), and evidence type versus reversibility (C). The area of blocks are proportional to the number of regime shifts within a combination of categorical variables. The Pearson residual of a logistic regression shows the propensity of finding cases within a combination of variables."}
+library(ggmosaic2)
+# time, space; mechanisms vs existence; evidence type, reversibility
+scales <- rs |> 
+    select(type = regime_shift_name, space = key_attributes_typical_spatial_scale,
+           time = key_attributes_typical_time_scale) |> 
+    mutate(space = str_remove_all(space, pattern = "\\(e\\.g\\. lake catchment or community\\)|\\(e\\.g\\. southern Africa or Amazon basin\\)|\\(country\\)|\\(e\\.g\\. southern Africa, Amazon basin\\)|\\(e\\.g\\. lake, catchment, community\\)")) |> #pull(drivers)
+    mutate(space = str_split(space, pattern = ", ")) |> 
+    unnest(space) |>  mutate(space = str_trim(space, "both") |> str_to_sentence()) |> 
+    mutate(time = str_split(time, pattern = ", ")) |> 
+    unnest(time) |> 
+    mutate(time = str_trim(time, "both") |> str_to_sentence()) |> 
+    # fix mising values
+    mutate(space = case_when(is.na(space) ~"Local/landscape", .default = space)) |> #print(n=96)
+    select(-type) |> summarize(n = n(), .by = c(space,time)) |> 
+    # fix levels for ploting:
+    mutate(space = as_vector(space) |> fct_relevel("Global", after = 3L),
+          time = as_vector(time) |> fct_relevel(
+              "Centuries", "Decades", "Years", "Months", "Weeks", "Uknown"
+          )
+           ) |># pull(space) |> levels()
+    ggplot(aes(x = product(space, time), weight = n)) +
+    geom_mosaic(expected = "independence") +
+    #geom_mosaic_text(display_values = "observed") +
+    theme_mosaic() +
+    scale_fill_residual(name = "Pearson residual") +
+    labs(x = "Temporal scale", y = "Spatial scale", tag = "A") +
+    theme_mosaic(rot_labels = 45, base_size = 7, legend.position = "top") +
+    theme(legend.key.height = unit(2,"mm"))
+
+confidence <- rs |> 
+    select(rs = regime_shift_name, exist = key_attributes_confidence_existence_of_rs, mech = key_attributes_confidence_mechanism_underlying_rs) |> 
+    mutate(exist = str_remove_all(exist,
+        pattern = " – Wide agreement in the literature that the RS exists| – Regime shift has been proposed, but little evidence as yet| – Reasonable evidence both for and against the existence of RS"),
+        mech = str_remove_all(mech,
+        pattern = " – Wide agreement on the underlying mechanism| – Multiple proposed mechanisms, reasonable evidence both for and against different mechanisms| – Mechanisms have been proposed, but little evidence as yet")) |> mutate(mech = case_when(mech == "Proposed"~"Speculative", .default = mech)) |> 
+    select(-rs) |> summarize(n = n(),.by = c(exist,mech)) |> 
+    ggplot(aes(x = product(exist, mech), weight = n)) +
+    geom_mosaic(expected = "independence") +
+    theme_mosaic() +
+    scale_fill_residual(name = "Pearson residual") +
+    labs(x = "Confidence of existence", y = "Confidence of mechanism", tag = "B") +
+    theme_mosaic(rot_labels = 45, base_size = 7,legend.position = "top") +
+    theme(legend.key.height = unit(2,"mm"))
+
+evirev <- rs |> 
+    select(rs = regime_shift_name, evi = key_attributes_evidence, rev = key_attributes_reversibility) |> 
+    mutate(rev = str_remove_all(rev, " \\(difficult to reverse\\)| \\(on 100 year time scale\\)")) |> 
+    mutate(rev = str_split(rev, ", ")) |> unnest(rev) |> 
+    mutate(evi = str_split(evi, ", ")) |> unnest(evi) |> 
+    select(-rs) |> summarize(n = n(), .by = c(evi,rev)) |> 
+    mutate(evi = case_when(evi =="Contemporary observations" ~ "Contemporary\nobservations",
+                           .default = evi)) |> 
+    ggplot(aes(x = product(evi, rev), weight = n)) +
+    geom_mosaic(expected = "independence") +
+    theme_mosaic() +
+    scale_fill_residual(name = "Pearson residual") +
+    labs(x = "Reversibility", y = "Evidence type", tag = "C") + 
+    theme_mosaic(rot_labels = 45, base_size = 7, legend.position = "top") +
+    theme(legend.key.height  = unit(2,"mm"))
+
+### case studies ###
+# scale_cs <- dat |> 
+#     select(type, space = spatial_scale,
+#            time = time_scale) |> 
+#     mutate(space = str_remove_all(space, pattern = "\\(e\\.g\\. lake catchment or community\\)|\\(e\\.g\\. southern Africa or Amazon basin\\)|\\(country\\)|\\(e\\.g\\. southern Africa, Amazon basin\\)|\\(e\\.g\\. lake, catchment, community\\)")) |> #pull(drivers)
+#     mutate(space = str_split(space, pattern = ", ")) |> 
+#     unnest(space) |>  mutate(space = str_trim(space, "both") |> str_to_sentence()) |> 
+#     mutate(time = str_split(time, pattern = ", ")) |> 
+#     unnest(time) |> 
+#     mutate(time = str_trim(time, "both") |> str_to_sentence()) |> 
+#     # fix mising values
+#     #mutate(space = case_when(is.na(space) ~"Local/landscape", .default = space)) |> #print(n=96)
+#     # #mutate(time = case_when(is.na(time) ~ "Unknown", .default = time)) |> 
+#     select(-type) |> summarize(n = n(), .by = c(space,time)) |> 
+#     # fix levels for ploting:
+#     mutate(space = as_vector(space) |> fct_relevel("Global", after = 3L),
+#           time = as_vector(time) |> fct_relevel(
+#               "Centuries", "Decades", "Years", "Months", "Weeks", "Uknown"
+#           )
+#            ) |># pull(space) |> levels()
+#     ggplot(aes(x = product(space, time), weight = n)) +
+#     geom_mosaic(expected = "independence") +
+#     theme_mosaic() +
+#     labs(x = "Temporal scale", y = "Spatial scale") +
+#     theme_mosaic(rot_labels = 45, base_size = 7) +
+#     theme(legend.key.width = unit(2,"mm"))
+# 
+# 
+# conf_cs <- dat |> 
+#     select(rs = type, exist = confidence_of_existence, mech = confidence_of_mechanism) |> 
+#     mutate(exist = str_remove_all(exist,
+#         pattern = " – Wide agreement in the literature that the RS exists| – Regime shift has been proposed, but little evidence as yet| – Reasonable evidence both for and against the existence of RS"),
+#         mech = str_remove_all(mech,
+#         pattern = " – Wide agreement on the underlying mechanism| – Multiple proposed mechanisms, reasonable evidence both for and against different mechanisms| – Mechanisms have been proposed, but little evidence as yet")) |> 
+#     mutate(#exist = case_when(is.na(exist) ~ "Unknown", .default = exist),
+#            mech = case_when(
+#                #is.na(mech) ~ "Unknown", 
+#                mech == "Moderately supported" ~ "Speculative",
+#                mech == "Proposed" ~ "Speculative",
+#                .default = mech)) |>
+#     mutate(mech = as_factor(mech) |> fct_relevel( "Speculative", "Unknown", "Contested",  "Well established")) |> 
+#     select(-rs) |> summarize(n = n(),.by = c(exist,mech)) |> #print(n=40)
+#     ggplot(aes(x = product(exist, mech), weight = n)) +
+#     geom_mosaic(expected = "independence") +
+#     theme_mosaic() +
+#     labs(x = "Confidence of existence", y = "Confidence of mechanism") +
+#     theme_mosaic(rot_labels = 45, base_size = 7)+
+#     theme(legend.key.width = unit(2,"mm"))
+# 
+# ## Too many NAs in evidence type to be useful
+# revevi <- dat |> select(type, reversibility, evi = sources_of_evidence) |> 
+#     mutate(reversibility = str_remove_all(reversibility,
+#             " \\(on 100 year time scale\\)| \\(difficult to reverse\\)")) |> 
+#     mutate(evi = str_split(evi, ", ")) |> unnest(evi) |> 
+#     summarize(n=n(), .by = c(reversibility, evi)) |> 
+#     ggplot(aes(x = product(evi, reversibility), weight = n)) +
+#     geom_mosaic(expected = "independence") +
+#     theme_mosaic() +
+#     labs(x = "Reversibility", y = "Evidence type") + 
+#     theme_mosaic(rot_labels = 45, base_size = 7) +
+#     theme(legend.key.width = unit(2,"mm"))
+#         
+
+# dat |> filter(is.na(sources_of_evidence)) |> 
+#     select(type, main_contributors, sources_of_evidence) |> print(n=2000)
+
+(scales + confidence + evirev) #| (scale_cs / conf_cs / revevi) 
+
+
+```
+
+The categorical variables of the database (N=107) enables exploring patterns that emerge across multiple regime shifts. For example, most regime shifts that occur at larger spatial scales (sub-continental, global) also occur at slower temporal scales (decades to centuries), while faster dynamics (weeks to years) tend to occur at local to national spatial scales (Fig \ref{fig:fig3}A). Similarly, over half of the regime shifts documented have been assessed to have well established confidence of its existence in the literature, as well as well established understanding of the underlying mechanisms (Fig \ref{fig:fig3}B). Hysteresis is mostly documented on case studies which evidence comes from experiments and pale-observations (e.g. pollen or ice cores), irreversible regime shifts on a time scale of a century are often documented in climate models and contemporary observations, while most reversible regime shifts come from experimental evidence (Fig \ref{fig:fig3}C).
+
+```{r fig4, fig.align='center', fig.width=6.5, fig.height=5, fig.cap = "\\textbf{Geographical and temporal bias}. The database inherits the same bias as the scientific literature, with more cases documented in countries with stronger research infrastructure (A,B). Missing values (NA) in A are assigned to cases outside national jurisdictions, while in B are cases for which there is not a regime shift generic description published. Most regime shifts have documented in the recent past, but their distribution in time varies depending on the regime shift type. Dotted lines demark the beginning of satellite observations for Landsat missions (orange) and Modis (purple). 165 cases whose evidence come from paleo-observations were excluded in C.", echo=FALSE, message=FALSE, warning=FALSE}
+countries <- rnaturalearth::ne_countries(scale = 50, type = "countries")
+
+df_country <- dat |> 
+    select(type, country = location_countries) |> 
+    mutate(country = str_split(country, pattern = ", ")) |> 
+    unnest(country) |> 
+    mutate(country = case_when(country == "n/a" ~ NA, .default = country)) |> 
+    summarize(n=n(), .by = country)
+
+#df_country$country[!df_country$country %in% countries$admin] 
+
+df_country <- df_country |> 
+    mutate(country = case_when(
+        country == "Svalbard" ~ "Norway",
+        country == "United States" ~ "United States of America",
+        country == "Türkiye" ~ "Turkey",
+        country == "Bahamas" ~ "The Bahamas",
+        country == "Tanzania" ~ "United Republic of Tanzania",
+        country == "Caribbean Netherlands" ~ "Curaçao",
+        country == "French Guiana" ~ "Guyana",
+        country == "Plurinational State of" ~ "Norway",
+        country == "Serbia" ~ "Republic of Serbia",
+        country == "Côte d'Ivoire" ~ "Ivory Coast",
+        country == "Timor-Leste" ~ "East Timor",
+        country == "Czech Republic" ~ "Czechia",
+        .default = country))
+
+a <- countries |> 
+    left_join(df_country, by = c("admin" = "country")) |> 
+    ggplot() +
+    geom_sf(aes(fill = n)) +
+    scale_fill_viridis_c("Number of case studies",trans = "log1p",
+                         breaks = c(10,100, 300, 600, 1200)) +
+    labs(tag = "A") +
+    theme_void(base_size = 6) +
+    theme(legend.position = "inside", legend.position.inside =  c(0.6, 0.25), 
+          legend.key.height = unit(1,"mm"), legend.direction = "horizontal",
+          legend.key.width = unit(10,"mm"), legend.title.position = "top") 
+
+df_country <- dat |> 
+    select(type, country = location_countries) |> 
+    mutate(country = str_split(country, pattern = ", ")) |> 
+    unnest(country) |> 
+    mutate(country = case_when(country == "n/a" ~ NA, .default = country)) |> 
+    summarize(n=n(), .by = country)
+
+b <- df_country |> 
+    arrange(desc(n)) |> 
+    top_n(20, wt = n) |> 
+    left_join(countries |> select(brk_name, continent), by = c("country" = "brk_name")) |> 
+    mutate(country = as_factor(country) |> fct_rev()) |> 
+    ggplot() +
+    geom_col(aes(y = country, x = n, fill = continent)) +
+    scale_fill_brewer("Continent",palette = "Set2", na.value = "grey40") +
+    labs(tag = "B", x = "Number of case studies", y = "Country") +
+    theme_light(base_size = 6) +
+    theme(legend.position.inside = TRUE, legend.position = c(0.6, 0.3),
+          legend.key.size = unit(3,"mm"))
+
+c <- dat |> 
+    select(type, year_or_duration, sources_of_evidence) |> 
+    filter(!str_detect(sources_of_evidence, "Paleo-observation")) |> 
+    mutate(year_or_duration = case_when(
+        year_or_duration == "mid-1980s, mid-1990s, mid-2000s" ~ NA,
+        year_or_duration == "Not indicated" ~ NA,
+        .default = year_or_duration
+    )) |> 
+    separate(col = year_or_duration, sep =  "\\-| to | and ", into = c("year", "duration")) |> 
+    mutate(year = str_trim(year, "both"), year = str_sub(year, 1L, 4L), year = as.numeric(year)) |> 
+    mutate(type = case_when(type == "Unclassified" ~ NA, .default = type)) |> 
+    arrange(desc(type)) |> mutate(type = as_factor(type) |> fct_rev() ) |> 
+    filter(year >= 1800) |> 
+    ggplot(aes(year, type)) +
+    geom_boxplot(aes(fill = type), alpha = 0.5, show.legend = FALSE) +
+    geom_vline(xintercept = c(1970, 2000), color = c("orange", "purple"), linetype = 2) +
+    #geom_jitter(aes(color = type), size = 0.1, alpha = 0.4, show.legend = FALSE) +
+    labs(x = "Year", y = "Regime Shift type", tag = "C") +
+    theme_light(base_size = 6)
+
+(a)/(b+c) + plot_layout( widths = c(4,1,1))
+
+```
+
+The database inherits the biases from the academic literature, with more coverage of cases in North America, Europe and Australia (Fig \ref{fig:fig4}). In Asia, China, Japan and Indonesia are the countries with most cases; Brazil, Chile, and Argentina are the most documented countries in South America, while South Africa is the only African country on the top 20 list ranking 4 overall (Fig \ref{fig:fig4}B). The database also has a temporal bias towards studies in the recent past (Fig \ref{fig:fig4}C). Some regime shifts for which there are long term monitoring programs have older cases documented, for example fisheries collapse or bush encroachment. Understanding the temporal distribution of such events is important for prediction. For example, recent studies attempt to quantify resilience and proximity to tipping points applying early warning signals on remote sensing observations available from the early 2000s []. Landsat products, available from the 1970s at 30m resolution, may be more suitable to train predictive models for regime shifts whose known events precede recent missions like MODIS.
+
+<!--#Perhaps insert a paragraph here on data explorer as a result, max 300w  -->
+
+# Discussion
+
+Reducing geographic and temporal bias remains an important research gap. Some of the areas of the world most densely populated remain under reported, for example many African countries. One option to address this gap is documenting regime shifts from sources other than scientific literature. Governments and non-governmental organizations (NGOs) often produce reports documenting symptoms of regime shifts that do not make it to the scientific literature. Another potential source of information are news outlets. Some symptoms of regime shifts do have news coverage in many countries, for example fish die-off events in coastal areas, or beach closures due to hypoxic conditions. However, systematically reviewing non-academic literature remains challenging and it is an area of research that would benefit from automation. Previous work has shown that language models are able to detect impacts on some but not all ecosystem services []. Automatic approaches, however, will still need human annotated examples to be able to assess error and accuracy. Another option to reduce bias is by applying break point analysis [@andersen2009] on time series data that have homogeneous spatial coverage, thus the probability of detecting true positives is not biased towards a particular geography.
+
+The advent of remote sensing products presents an opportunity to train statistical models for regime shifts and tipping point detection [@rocha2022; @lenton2024; @lenton2022]. Classical statistical approaches include a set of techniques known as early warning signals [@scheffer2009]. When systems are close to tipping points, they are slower to recover leaving statistical signatures in time series data as well as spatial patterns. However, most of these techniques have been developed in idealized models and a few controlled experiments. When applied to real world data, they often fail at predicting regime shifts, or the warning occurs too close to the event leaving no time to advert the shift [@biggs2009; @knecht2025]. More recent efforts are advocating for the use of machine learning approaches for prediction [@bury2021], yet these exercises are still trained in low dimensional idealized models. Our dataset offers a unique opportunity to benchmark old a new techniques in detecting regime shifts that have already occurred. If the state of the art methods are not able to backcast the past, chances are their capabilities to predict the future are rather limited.
+
+The regime shifts database would have not been possible without other community lead efforts. In short, we stand on the shoulders of giants. The database development was initially inspired by the thresholds database [@walker2004thresholds], and the initial release benefited from the efforts of the ocean oxygen network in tracing hypoxia cases (N\~300) [@diaz2008; @breitburg2018]. On this release we also included efforts from the wood encroachment database [@ding2024], as well as the forest die-offs database [@hammond2022]. We have now doubled hypoxia cases (N=826), and offer over 4000 case studies of different kinds of regime shifts. Other scholars have also benefited from our efforts, for example, to study the temporal and spatial dynamics of regime shifts [@cooper2020]; develop databases for studying polycrises [@delannoy2025] or biosphere futures [@kuiper2024]; assessing impacts of regime shifts on sustainable development goals [@wallington2025]; proposing statistical frameworks for testing the existence of thresholds [@spake2022], or to assess financial risk [@asuperv2023]. We hope the database continue to be useful in a diverse array of scientific endeavors. Interested users can download the dataset in different open source formats (csv, parquet and json), we plan two major updates per year (summer and winter breaks).
+
+The regime shifts database differs from other efforts in having a stronger emphasis on social-ecological dynamics and documenting their potential impacts on society. Recent literature only consider fold bifurcations as true regime shifts [@beisner2003; @andersen2009; @abrams2026], in other words, scholars expect hysteresis to be a defining feature of "true tipping points". We believe this is misconception of the theory. For example, while the Arctic Sea Ice was considered a key climate system with a tipping point [@lenton2008], recent work downgraded its status due to lack of histeresis in climate models [@wagner2015]. But if one includes ecological or social features to the Arctic sea ice case, it becomes irreversible because species extinctions driven by absence of ice, or the loss of traditional ecological knowledge and livelihoods that depend on ice will not recover if the ice does in a few centuries when predicted by models. For this reason Arctic sea ice remains documented as a regime shift in the database, because of our focus on social-ecological dynamics. Note that in this example, hysteresis appears or disappears depending on the boundaries of the system: what researchers decide to include or exclude from the analysis, which is always a subjective point of view.
+
+In addition, early work on regime shifts considered other types of bifurcations such as Hopf [@holling1973], or cusps [@jones1976]. On a cusp bifurcation, for example, systems that exhibit hysteresis, semi-linear responses, and abrupt but reversible shifts, can co-exist on the same manifold. Recent work has shown that hysteresis can emerge or disappear depending on the system structure. Models of disease spreading (e.g. SIR: suceptible, infected, recover) are continuous when assuming homogeneous mixing. But hysteresis and chaotic cycles emerge in the dynamics if one adds social structure, the fact that people tend to interact on groups with a non-random probability [@watts2005]. Another example are regime shifts mediated by fire: e.g. forest to savanna, dryland degradation, deciduous to coniferous forests. Simple models are often continuous (without hysteresis), but when models are spatially explicit hysteresis can appear or disappear depending on spatial structure [@villamartín2015]. In other words, the network of fragmented forest confers memory to the system and determine the probability of future fires [@peterson2002].
+
+The regime shifts database focuses on social-ecological systems that can exhibit tipping points and hysteresis. Several systems from the same kind (e.g. lakes) can be today on a region of the parameter space where hysteresis does not emerge [@davidson2023]. But that does not mean that some lakes do exhibit hysteresis, or that the regime shift does not exist. On the contrary, places that today do not exhibit hysteresis could become discontinuous in the future, and vice versa, systems that have been hysteretic in the past may become more smooth as new environmental conditions unfold. Since climate change is one of the main drivers of regime shifts globally, and changes in temperature and precipitation are expected to be heterogeneous in space, where in the world are hysteresis reversals plausible remains a key area of research.
+
+Another research gap is on interactions. Most of the theory behind tipping points is build on one dimensional systems with one co-dimension, in other words, researchers assume that there is only one key driver steering the dynamics. But how a tipping point on one parameter moves as response to changes in another is not well understood. For example, how knwon tipping points in precipitation [@hirota2011] will change as the climate warms? Or how tipping points in nutrients or dissolved oxygen change with climate? Using the causal diagrams from the regime shifts database, a series of plausible hypotheses for cascading regime shifts were proposed [@rocha2018]. Cascading interactions like domino effects and hidden feedbacks featured mechanisms mediated by climate but also climate independent. Yet, the empirical evidence for cascading effects is still lacking, with some exceptions [@hesterberg2022].
+
+One persistent challenge is to keep up with the scientific evidence. For example, when the review of West Antarctica Ice Sheet collapse was written, there was no scientific consensus whether it was a regime shift, or if the mechanisms will be strong enough to create long lasting changes. Less than a decade later, the scientific consensus have moved towards supporting the idea of tipping points, and some even argue it has already been crossed [@garbe2020]. The database is most useful when updated, reflecting the most recent evidence forth and against the hypothesis of regime shifts. We invite the scientific community to use it, but also to contribute to it. Contributions can be minimal (adding a reference or correcting minor mistakes), adding new case studies, or developing literature reviews for regime shifts we have not yet documented. We have implemented Disqus forums and public development under version control precisely to enable the broader community to contribute and improve the database together. Instructions on how to contribute can be found on the website and the supplementary material.
+
+# Conclusion
+
+The possibility of tipping points and regime shifts are consequences of some of the major challenges of our time: climate change and biodiversity loss. They impact ecosystems and people in nonlinear ways that challenge how we manage social-ecological systems. Better understanding how these regime shifts occur, where they could happen, or what managerial options are effective, depend on documenting when and where are these phenomena happening. In this paper we introduce the second version of the regime shifts database, a community driven resource that aims at synthesizing scientific evidence of regime shifts around the world. It features over 4000 case studies and literature reviews of 39 different generic types of regime shifts. New features have been developed to enable community engagement, continuous development, and version control. Data explorers can be used to get insights at country level, or zoom in into specific municipalities. Businesses, cities and countries can use the database to get an insight on their exposure to regime shifts, or their potential impacts on ecosystem services and human well being.
+
+## Acknowledgements
+
+```{r echo=FALSE}
+ppl1 <- rs |> 
+    select(contains("contributors")) |> 
+    mutate(ppl = str_c(main_contributors, other_contributors, sep = ", ")) |> 
+    select(ppl) |> 
+    mutate(ppl = str_split(ppl, ", ")) |> 
+    unnest(ppl) |> 
+    filter(!is.na(ppl), ppl != "Juan Rocha") |> 
+    unique() |> arrange(ppl) # |> print(n=51)
+
+ppl2 <- dat |> 
+    select(contains("contributors")) |> 
+    mutate(ppl = str_c(main_contributors, other_contributors, sep = ", ")) |> 
+    select(ppl) |> 
+    mutate(ppl = str_split(ppl, ", ")) |> 
+    unnest(ppl) |> 
+    filter(ppl != "-1", ppl != "Juan Rocha") |> 
+    unique() |> arrange(ppl)# |> print(n=74)
+    
+ppl <- bind_rows(ppl1, ppl2) |> unique() |> 
+    arrange(ppl)
+```
+
+The development and improvements of the regime shift database would have not been possible without the contributions of students, research assistants, colleagues, and voluntary reviewers. At the time of writing, the database have benefited from voluntary contributions from: `r str_flatten(ppl$ppl, collapse = ", ", last = " and ")` . The project has been supported by the Branco Weiss Foundation (grant to OB), Formas (grant 2009-1333 to GP, and grant 2015-731 to JR), Future Earth (grant to JR), Mistra (grant DIA 2020/10 to GP), Rasmusen Foundations (grant to GP), and Veteskapsrådet (grant 2022-04122 to JR).
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+\pagebreak
+
+# Supplementary Material {#sec:SM}
+
+\renewcommand\thefigure{S\arabic{figure}}
+\renewcommand\thetable{S\arabic{table}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+
+To add:
+
+- Instructions on how to contribute and the different types of contributions:
+  - Add a reference
+  - Edit, correct, update text
+  - Suggest new cases
+  - Add new cases
+  - Add new regime shift reviews
+- Features lost from the previous website:
+  - Search with buttons replace by search with tables with text matching
+  - Contributors page replaced by list, no track of number of contributions
+  - Newsletter: replace for blog?
+  - User registration in the website: now interactions with user handled through google forms (case additions), Disqus (commenting), and GitHub (editing).

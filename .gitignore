@@ -47,3 +47,11 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# files
+*.pdf
+*.tex
+*.html
+
+# aux fig files
+manuscript_files/
